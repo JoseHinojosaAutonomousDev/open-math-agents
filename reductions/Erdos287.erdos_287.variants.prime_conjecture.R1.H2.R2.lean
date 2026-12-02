@@ -50,14 +50,14 @@ def H1 : Prop :=
     Set.Icc 0 1 ∩ ⋃ b : ℕ, ⋃ a : ℕ,
       ⋃ (_ : 0 < b ∧ (b : ℝ) ≤ Real.log N ^ 2 ∧ a ≤ b ∧ Nat.Coprime a b),
         Set.Icc ((a : ℝ) / b - Real.log N ^ 2 / N) ((a : ℝ) / b + Real.log N ^ 2 / N)
-  ∀ᶠ N : ℕ in atTop, (∫ θ in A N, F N θ) ≤ (673 : ℝ) * N / 1000
+  ∀ᶠ N : ℕ in atTop, (∫ θ in A N, F N θ) ≤ (661 : ℝ) * N / 1000
 
 /-- Enough prime pairs: the weighted count of `(q, 2q−1)` with `2q−1 ∈ [N, 2N]` exceeds
 `173N/1000` eventually. This is the whole remaining difficulty, stated at the weakest threshold
 that the proved `H1` makes sufficient — `0.173 N`, where the conjectural value is
 `C₂ N ≈ 0.660 N` and the floor of the method is `0.1602 N`. -/
 def H2 : Prop :=
-  ∀ᶠ N : ℕ in atTop, (173 : ℝ) * N / 1000 <
+  ∀ᶠ N : ℕ in atTop, (161 : ℝ) * N / 1000 <
       ∑ p ∈ (Finset.Icc N (2 * N)).filter Nat.Prime,
       ∑ q ∈ (Finset.Icc 1 N).filter Nat.Prime,
         if p + 1 = 2 * q then Real.log p * Real.log q else 0
