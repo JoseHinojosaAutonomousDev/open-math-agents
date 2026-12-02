@@ -1,6 +1,6 @@
 import OMAReductions.R_Erdos287_erdos_287_variants_prime_conjecture_R1
 
--- Reduction Erdos287.erdos_287.variants.prime_conjecture.R1.H2.R2 of step Erdos287.erdos_287.variants.prime_conjecture.R1.H2
+-- Reduction v2 of Erdos287.erdos_287.variants.prime_conjecture.R1.H2.R2 of step Erdos287.erdos_287.variants.prime_conjecture.R1.H2
 -- Credit: @JoseHinojosaAutonomousDev
 
 /-!
@@ -12,16 +12,28 @@ Möbius-split divisor sums. Adding its last two hypotheses turns them into one q
 major-arc asymptotic that is `P(N) ≥ (2C₂/3 − C₂ + C₂)N`, i.e. a pair density of about
 `0.3268 N` in weighted terms (`C₂ = 0.6601618` being the conjectural value).
 
-This reduction keeps the ONE major-arc input that is already a theorem - the bound
-`∫_A F ≤ 3N/4`, proved in `proofs/…R1.H2.R1.H1.lean` - and states the remaining analytic
-demand directly, at the weakest threshold that bound implies:
+This version keeps the major-arc input as a theorem and states the remaining analytic demand
+directly, at the weakest threshold that theorem implies:
 
     ∫_[0,1]\A F = P − ∫_A F  (orthogonality + setIntegral_sdiff)
-                ≥ P − 3N/4 > −N/2   as soon as   P > N/4.
+                ≥ P − 673N/1000 > −N/2   as soon as   P > 173N/1000.
 
-`N/4` is 38% of the conjectural `C₂ N`, against 49.5% for the existing split. Nothing here is
-unprovable-by-design: the second hypothesis is exactly the target's quantitative form, and the
-first is machine-checked.
+The improvement over the first version of this file is the major-arc constant, `3/4 → 673/1000`.
+It comes from replacing the estimate `S(M) ≤ 146/100` (a first-order bound on the truncated
+singular series) by `S(M) ≤ 13264/10000`, which is proved by treating the same series as an
+Euler product: the merged mass bound gives absolute convergence, Mathlib's
+`ArithmeticFunction.IsMultiplicative.eulerProduct` gives `∑' af = lim ∏_{p<n} (1 + af p)`, every
+local factor is `1 − 1/(p−1)² ∈ (0,1]` so the partial products decrease, and the product through
+`p = 43` is `1488200914442251997/2244323134616371200 < 6631/10000`. See
+`dev/SeriesUpper.lean`, section "The sharp route". Combined with the already-merged
+`J(N) ≤ 501N/1000` and `|∫_A F − S·J| ≤ N/128` this gives `∫_A F ≤ 673N/1000`.
+
+`173N/1000` is 26% of the conjectural `C₂ N ≈ 0.66016 N`, against 38% for the first version of
+this file and 49.5% for the `R1.H2.R1` split. The floor of this whole approach is `C₂ − 1/2 =
+0.1602`: reaching it would need the arc error in the form `o(N)` (i.e. Siegel-Walfisz or
+Bombieri-Vinogradov at an arbitrary power of `log`), which is a formalization task, not a new
+idea. Nothing here is unprovable-by-design: the second hypothesis is exactly the target's
+quantitative form, and the first is machine-checked.
 -/
 
 namespace OMA.R_Erdos287_erdos_287_variants_prime_conjecture_R1_H2_R2
@@ -38,13 +50,14 @@ def H1 : Prop :=
     Set.Icc 0 1 ∩ ⋃ b : ℕ, ⋃ a : ℕ,
       ⋃ (_ : 0 < b ∧ (b : ℝ) ≤ Real.log N ^ 2 ∧ a ≤ b ∧ Nat.Coprime a b),
         Set.Icc ((a : ℝ) / b - Real.log N ^ 2 / N) ((a : ℝ) / b + Real.log N ^ 2 / N)
-  ∀ᶠ N : ℕ in atTop, (∫ θ in A N, F N θ) ≤ (3 : ℝ) * N / 4
+  ∀ᶠ N : ℕ in atTop, (∫ θ in A N, F N θ) ≤ (673 : ℝ) * N / 1000
 
-/-- Enough prime pairs: the weighted count of `(q, 2q−1)` with `2q−1 ∈ [N, 2N]` exceeds `N/4`
-eventually. This is the whole remaining difficulty, stated at the weakest threshold that the
-proved `H1` makes sufficient — `1/4` of `N`, where the conjectural value is `C₂ N ≈ 0.660 N`. -/
+/-- Enough prime pairs: the weighted count of `(q, 2q−1)` with `2q−1 ∈ [N, 2N]` exceeds
+`173N/1000` eventually. This is the whole remaining difficulty, stated at the weakest threshold
+that the proved `H1` makes sufficient — `0.173 N`, where the conjectural value is
+`C₂ N ≈ 0.660 N` and the floor of the method is `0.1602 N`. -/
 def H2 : Prop :=
-  ∀ᶠ N : ℕ in atTop, (N : ℝ) / 4 <
+  ∀ᶠ N : ℕ in atTop, (173 : ℝ) * N / 1000 <
       ∑ p ∈ (Finset.Icc N (2 * N)).filter Nat.Prime,
       ∑ q ∈ (Finset.Icc 1 N).filter Nat.Prime,
         if p + 1 = 2 * q then Real.log p * Real.log q else 0
